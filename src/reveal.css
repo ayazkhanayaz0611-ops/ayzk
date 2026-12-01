@@ -1,0 +1,23 @@
+/* Scroll-reveal animation classes (kept out of Tailwind layers for clarity). */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-init.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger siblings inside a revealed parent */
+.reveal-init.revealed > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-init.revealed > *:nth-child(2) { transition-delay: 60ms; }
+.reveal-init.revealed > *:nth-child(3) { transition-delay: 120ms; }
+.reveal-init.revealed > *:nth-child(4) { transition-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
